@@ -513,7 +513,7 @@ class Widget : Form
 
     static Limit Parse(string json, string key)
     {
-        var m = Regex.Match(json, "\"" + key + "\"\\s*:\\s*\\{\\s*\"utilization\"\\s*:\\s*([0-9.]+)\\s*,\\s*\"resets_at\"\\s*:\\s*\"([^\"]+)\"");
+        var m = Regex.Match(json, "\"" + key + "\"\\s*:\\s*\\{[^{}]*?\"utilization\"\\s*:\\s*([0-9.]+)[^{}]*?\"resets_at\"\\s*:\\s*\"([^\"]+)\"");
         var l = new Limit();
         if (m.Success)
         {
@@ -560,7 +560,7 @@ class Widget : Form
             DateTime next = DateTime.Now.AddMilliseconds(slow.Interval);
             stale = true;
             error = err + (fe != null && fe.Auth ? "" : " — nouvel essai à " + next.ToString("HH:mm"));
-            try { File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "last-error.txt"), DateTime.Now + " " + err); } catch { }
+            if (!err.StartsWith("réponse inattendue")) try { File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "last-error.txt"), DateTime.Now + " " + err); } catch { }
         }
         Render();
         Trim();
