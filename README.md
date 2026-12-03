@@ -7,6 +7,19 @@ session 5 h et semaine, en pourcentage. Au survol : date de reset dans le fuseau
 - Léger : ~3-5 Mo de RAM (working set), ~0 % CPU.
 - Choix de l'écran (principal / secondaire), position auto à gauche de l'horloge.
 
+## Aperçu
+
+Le widget dans la taskbar, à gauche de l'horloge. Il passe à l'orange puis au rouge quand le quota restant baisse
+(seuils `WarnPercent` / `CritPercent`) :
+
+| Attention (orange) | Alerte (rouge) |
+|---|---|
+| ![Widget en attention](docs/widget-taskbar-warning.png) | ![Widget en alerte](docs/widget-taskbar-alert.png) |
+
+Un clic ouvre le panneau détaillé :
+
+![Panneau détaillé](docs/widget-popup.png)
+
 ## Compiler et lancer
 
 Prérequis : Windows 10/11 (le `csc.exe` de .NET Framework 4 est déjà présent).
@@ -36,18 +49,7 @@ un script `.ps1` qu'on peut aussi lancer directement, sans make.
 
 ### Publier une version
 
-Première fois : initialiser le dépôt et le relier à GitHub.
-
-```powershell
-git init
-git add .
-git commit -m "Premier commit"
-git branch -M main
-git remote add origin https://github.com/<vous>/Claudiometer.git
-git push -u origin main
-```
-
-Ensuite, pour chaque nouvelle version (exemple avec la 1.2.0) :
+Pour chaque nouvelle version (exemple avec la 1.2.0) :
 
 ```powershell
 make version V=1.2.0          # 1. change le numéro dans Claudiometer.cs
