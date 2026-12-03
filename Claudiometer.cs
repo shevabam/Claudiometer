@@ -20,8 +20,8 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Claudiometer")]
 [assembly: AssemblyDescription("Quota Claude Code (session 5 h + semaine) dans la taskbar Windows")]
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.1.1.0")]
+[assembly: AssemblyFileVersion("1.1.1.0")]
 
 static class Native
 {
@@ -1140,7 +1140,7 @@ class Widget : Form
 
 static class Program
 {
-    public const string Version = "1.1.0";
+    public const string Version = "1.1.1";
 
     [STAThread]
     static void Main()
