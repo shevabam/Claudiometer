@@ -323,6 +323,9 @@ class Widget : Form
         var cfgItem = new ToolStripMenuItem("Modifier la config...", null, delegate { try { Process.Start("notepad.exe", "\"" + Config.Path + "\""); } catch { } });
         menu.Items.Add(cfgItem);
         menu.Items.Add("-");
+        var aboutItem = new ToolStripMenuItem("Claudiometer v" + Program.Version, null, delegate { try { Process.Start("https://github.com/shevabam/Claudiometer/releases"); } catch { } });
+        aboutItem.ToolTipText = "Ouvrir la page des versions sur GitHub";
+        menu.Items.Add(aboutItem);
         var quitItem = new ToolStripMenuItem("Quitter", null, delegate { Close(); });
         menu.Items.Add(quitItem);
         // gouttiere gauche pour les pictos ; les elements de la liste deroulante gardent la coche
@@ -355,6 +358,7 @@ class Widget : Form
             rd.Glyphs[cfgItem] = ""; rd.Glyphs[quitItem] = "";
             rd.Glyphs[showItem] = ""; rd.Glyphs[layoutMenu] = ""; rd.Glyphs[monitorMenu] = ""; rd.Glyphs[trayItem] = "";
             menu.Renderer = rd; intervalMenu.DropDown.Renderer = rd; layoutMenu.DropDown.Renderer = rd; monitorMenu.DropDown.Renderer = rd;
+            rd.Glyphs[aboutItem] = "";
             startupItem.Checked = IsStartup();
             showItem.Checked = cfg.ShowRemaining; trayItem.Checked = cfg.TrayIcon;
             foreach (ToolStripMenuItem it in layoutMenu.DropDownItems) it.Checked = (string)it.Tag == cfg.Layout;
